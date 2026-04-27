@@ -34,11 +34,6 @@ public class Main {
                         if ("PING".equals(command)) {
                             writer.write("+PONG\r\n");
                             writer.flush();
-                            System.out.println("coucou!");
-                        } else {
-                            // Optionally answer with some default (e.g., -ERR or +OK)
-                            writer.write("-ERR unknown command\r\n");
-                            writer.flush();
                         }
                     }
                 } catch (IOException e) {
