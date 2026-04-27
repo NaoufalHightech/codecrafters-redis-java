@@ -22,7 +22,7 @@ public class Main {
             BufferedWriter writer = new BufferedWriter(new OutputStreamWriter(clientSocket.getOutputStream()));
 
             String command = reader.readLine();
-            if ("PING".equals(command));
+            if("PING".equals(command))
             {
                 writer.write("+PONG\r\n");
                 writer.flush();
