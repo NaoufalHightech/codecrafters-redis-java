@@ -7,7 +7,6 @@ public class Main {
         System.out.println("Logs from your program will appear here!");
 
         ServerSocket serverSocket = null;
-        Socket clientSocket = null;
         int port = 6379;
 
         try {
@@ -19,9 +18,9 @@ public class Main {
 
             while (true) {
                 // Accept a new client
-                clientSocket = serverSocket.accept();
+                Socket clientSocket = serverSocket.accept();
                 System.out.println("Client connected: " + clientSocket.getRemoteSocketAddress());
-
+                new Thread(() -> {
                 try (
                         BufferedReader reader = new BufferedReader(new InputStreamReader(clientSocket.getInputStream()));
                         BufferedWriter writer = new BufferedWriter(new OutputStreamWriter(clientSocket.getOutputStream()))
@@ -47,6 +46,8 @@ public class Main {
                         System.out.println("IOException closing client: " + e.getMessage());
                     }
                 }
+                }).start();
+
             }
         } catch (IOException e) {
             System.out.println("IOException: " + e.getMessage());
